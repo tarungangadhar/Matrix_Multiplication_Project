@@ -1,0 +1,14 @@
+.venv/
+build/
+build-cmake/
+results/
+__pycache__/
+.DS_Store
+
+.venv/
+build/
+build-cmake/
+__pycache__/
+.DS_Store
+results/
+*.zip

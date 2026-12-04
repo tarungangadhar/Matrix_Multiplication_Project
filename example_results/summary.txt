@@ -1,0 +1,36 @@
+Matrix multiplication evaluation
+
+Largest measured power of two: n=256 (k=8).
+Stopped before n=512: projected next multiplication exceeds the 3-second per-run budget (previous maximum × 8).
+This is the largest tested size within the selected budget, not an absolute hardware limit.
+All benchmark inputs contain only ones. Every output entry was checked against n.
+Every displayed count was collected during execution and checked against a separate recurrence.
+
+Operation-count crossover: h=9, direct wins through n=512; Strassen wins from n=1024.
+This crossover follows the formulas; values beyond the measured range were not benchmarked.
+The n=1 operation counts tie. Beyond the crossover, the ratio keeps decreasing for powers of two.
+No running-time crossover was observed for n = 2 through n = 256. A larger timing threshold cannot be inferred from these measurements.
+Count-threshold hybrid: b=512. Timed hybrid: b=32.
+Timed cutoff selected from [1, 2, 4, 8, 16, 32, 64, 128, 256] at sizes [128, 256] using the geometric mean of time ratios.
+Cutoff tuning is separate from the pure direct/Strassen crossover; it is sensitive to this machine and workload.
+
+Timing: median of 3 trial averages, each targeting at least 40 ms.
+Each average is total wall-clock time divided by the actual repetition count.
+A steady clock is used. Counts, validation, input generation, file I/O, and plotting are outside timing.
+Kernel timing includes allocation, splitting, padding, recombination, overflow checks, and result destruction.
+Raw trial averages and repetition counts are in measurements.json. Inputs are reused between repetitions.
+All methods run serially. Re-run locally for the measurements used in the final report.
+
+Direct counts: M(n)=n^3; A(n)=n^2(n-1); T(n)=2n^3-n^2.
+Strassen for n=2^k: M(n)=7^k; A(n)=6(7^k-4^k); T(n)=7^(k+1)-6*4^k.
+Hybrid for n=b*2^L: M(n)=7^L*b^3; A(n)=7^L*b^2*(b-1)+6*b^2*(7^L-4^L).
+If n<=b, the hybrid uses the direct counts. Full padding uses p=2^ceil(log2(n)).
+Odd-level padding uses s=ceil(n/2): M(n)=7*M(s), A(n)=7*A(s)+18*s^2, with a direct base case.
+Only scalar additions, subtractions, and multiplications are counted. Copies and indexing are excluded.
+No multiplication by zero is skipped. A first product is assigned without adding it to zero.
+
+System: macOS-27.0-arm64-arm-64bit-Mach-O
+Architecture: arm64
+Compiler: Apple clang version 17.0.0 (clang-1700.0.13.5)
+Build flags: -std=c++17 -O3 -DNDEBUG
+Run time: 2026-12-04T08:48:39.966294+00:00

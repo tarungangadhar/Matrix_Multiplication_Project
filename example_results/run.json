@@ -1,0 +1,15 @@
+{
+  "max_n": 256,
+  "max_power": 8,
+  "count_h": 9,
+  "count_cutoff": 512,
+  "timed_cutoff": 32,
+  "min_ms": 40,
+  "trials": 3,
+  "stop_reason": "Stopped before n=512: projected next multiplication exceeds the 3-second per-run budget (previous maximum \u00d7 8).",
+  "timing_crossover": "No running-time crossover was observed for n = 2 through n = 256. A larger timing threshold cannot be inferred from these measurements.",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "architecture": "arm64",
+  "elapsed_seconds": 65.22263187495992
+}

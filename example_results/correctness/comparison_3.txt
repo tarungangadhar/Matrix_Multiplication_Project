@@ -1,0 +1,30 @@
+n = 3
+A
+8 8 3
+3 7 9
+9 3 5
+B
+6 9 7
+8 7 8
+9 4 5
+C (direct)
+139 140 135
+155 112 122
+123 122 112
+C (strassen)
+139 140 135
+155 112 122
+123 122 112
+C (recursive)
+139 140 135
+155 112 122
+123 122 112
+C (hybrid)
+139 140 135
+155 112 122
+123 122 112
+C (hybrid-recursive)
+139 140 135
+155 112 122
+123 122 112
+All five results agree with an independent integer calculation.
